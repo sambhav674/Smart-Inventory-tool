@@ -1,0 +1,24 @@
+product_id,product_name,category,current_stock,selling_price,cost_price,units_sold,reorder_level
+P001,Classmate Books,Books,120,60,50,45,40
+P002,Hauser Pens,Writing,200,10,8,80,60
+P003,Red Bull,Cold Drinks,24,125,110,20,10
+P004,Diet Coke,Cold Drinks,36,40,34,30,12
+P005,SS Prime,Stationery,80,20,16,25,25
+P006,Drawing Books,Books,60,40,32,18,20
+P007,Project Materials,Project Supplies,30,150,110,10,10
+P008,Fevicol Glue,Adhesives,50,30,24,22,15
+P009,Batteries,Daily Essentials,40,20,15,15,12
+P010,Balloons,Decoration,100,30,20,40,30
+P011,Eraser Boxes,Stationery,40,50,38,12,12
+P012,Court Cover Scans,Services,NA,30,10,30,NA
+P013,Gold Binding,Services,NA,150,90,8,NA
+P014,Thermal Binding,Services,NA,60,30,12,NA
+P016,Smart Card Generation,Services,NA,100,60,10,NA
+P017,A4 papers,Other,20,350,300,2,5
+P018,staples,Other,50,10,7,20,15
+P019,markers,Other,40,30,22,18,12
+P020,enevelopes,Other,200,5,3,60,50
+P021,lamination sheets,Other,150,10,6,50,40
+P022,chart papers,Other,100,10,7,35,30
+P023,gemotery boxes,Other,25,100,75,6,8
+P024,cell tape,Other,60,20,14,20,15
