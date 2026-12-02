@@ -12,9 +12,9 @@ P010,Balloons,Decoration,100,30,20,40,30
 P011,Eraser Boxes,Stationery,40,50,38,12,12
 P012,Court Cover Scans,Services,NA,30,10,30,NA
 P013,Gold Binding,Services,NA,150,90,8,NA
-P014,Thermal Binding,Services,NA,60,30,12,NA
+P014,Thermal Binding,Services,NA,60,30,50,NA
 P016,Smart Card Generation,Services,NA,100,60,10,NA
-P017,A4 papers,Other,20,350,300,2,5
+P017,A4 papers,Other,60,350,300,45,5
 P018,staples,Other,50,10,7,20,15
 P019,markers,Other,40,30,22,18,12
 P020,enevelopes,Other,200,5,3,60,50
