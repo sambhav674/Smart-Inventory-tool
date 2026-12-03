@@ -11,7 +11,7 @@
     may lose potential sales and some of its regular customers.
 
 3.  Products mentioned during the visit included Classmate books,
-    Hauserpens, Red Bull and Diet Coke were amongst the best selling
+    Hauserpens, Red Bull and Diet Coke were amongst the best selling.
 
 4.  The shop also handles services such as court-cover scans, record
     binding, Xerox work and smart-card generation, which add to the
