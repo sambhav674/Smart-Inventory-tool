@@ -10,7 +10,7 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 # Load .env from the same directory as ai_finder.py
-load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
+load_dotenv()
 
 
 class OnlineProduct(BaseModel):
@@ -29,7 +29,7 @@ def fetch_online_products(brand_or_query: str, category: str = "", max_results: 
     if not brand_or_query or not brand_or_query.strip():
         return pd.DataFrame()
 
-    api_key = os.environ.get("GEMINI_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set in your environment.")
 
