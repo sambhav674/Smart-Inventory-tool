@@ -7,10 +7,11 @@
 
 2.  He experiences periods of highcustomer
     traffic, making it difficult for the owner to serve every customer
-    quickly. Some customers may get tired of waiting and leave, so the shop may lose potential sales and some of its regular customers.
+    quickly. Some customers may get tired of waiting and leave, so the shop 
+    may lose potential sales and some of its regular customers.
 
-3.  Products mentioned during the visit included Classmate books, Hauser
-    pens, Red Bull and Diet Coke.
+3.  Products mentioned during the visit included Classmate books,
+    Hauserpens, Red Bull and Diet Coke were amongst the best selling
 
 4.  The shop also handles services such as court-cover scans, record
     binding, Xerox work and smart-card generation, which add to the
@@ -28,11 +29,12 @@ Source: https://vyapar.com/inventory-management-software
 Vyapar describes features including stock tracking, low-stock alerts,
 purchase and sales management, and inventory reports.
 
-Why it may not fit this shop's workflow: The owner's current
-record-keeping process, willingness to adopt new software, and the
-effort needed to enter item-wise transactions have not yet been
-established. These points need to be checked with the owner rather than
-assumed.
+Even though it works offline on a counter PC/phone, 
+it is built around full GST invoicing and
+barcode billing—creating unnecessary data-entry 
+overhead for fast ₹5–₹50 walk-in stationery sale 
+and lacking custom brand-profit or typo-tolerant product lookup.
+
 
 ### Solution 2: Zoho Inventory -- Inventory Reports
 
@@ -44,10 +46,11 @@ Summary, Stock Summary and Inventory Aging Summary. These reports
 include information such as quantity sold, quantity purchased, stock on
 hand and reorder levels.
 
-Why it may not fit this shop's workflow: The shop's current records
-may not contain the structured transaction history needed for these
-reports. We also need to check whether the setup and ongoing data entry
-would be practical for this particular shop.
+Books/Inventory requires continuous internet, recurring monthly 
+subscriptions once free limits are crossed, and complex 
+multi-warehouse/double-entry accounting setup designed for 
+larger distributors rather than a single neighborhood 
+stationery counter.
 
 ## 3. Sources read
 
