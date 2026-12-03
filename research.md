@@ -2,12 +2,12 @@
 
 ## 1. Problem statement
 
-1.  Sai Krupa Xerox & Stationery experiences periods of highcustomer
+1.  The owner said that he does not have clear sales insights to
+    identify which products sell most often and plan stock accordingly. 
+
+2.  He experiences periods of highcustomer
     traffic, making it difficult for the owner to serve every customer
     quickly. Some customers may get tired of waiting and leave, so the shop may lose potential sales and some of its regular customers.
-
-2.  The owner said that he does not have clear sales insights to
-    identify which products sell most often and plan stock accordingly.
 
 3.  Products mentioned during the visit included Classmate books, Hauser
     pens, Red Bull and Diet Coke.
