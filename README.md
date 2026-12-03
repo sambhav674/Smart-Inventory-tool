@@ -136,6 +136,10 @@ Streamlit will open the counter dashboard in your browser (by default at `http:/
 
 ---
 
+## Demo Video
+
+**[Watch the 3-Minute Working Demo of INTORY](https://drive.google.com/file/d/1cignLQFIpNQxz2Hqg6iRKj0xUqTJW_QX/view?usp=sharing)** 
+
 <div align="center">
 
 **Built with ❤️ for Sai Krupa Xerox & Stationery, Barkatpura**

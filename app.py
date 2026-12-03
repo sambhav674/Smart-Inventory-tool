@@ -13,30 +13,34 @@ MIN_ENTRIES = 20
 DEFAULT_FILE = Path(__file__).parent / "data.csv"
 
 st.set_page_config(
-    page_title="Smart Inventory Tool",
+    page_title="INTORY a  Smart Inventory Tool",
     page_icon=":material/inventory_2:",
     layout="wide",
 )
 
 # Tighten top padding, hide Deploy button, and add theme-adaptive card polish
-st.markdown("""
-<style>
-    .block-container {
-        padding-top: 1.5rem;
-        padding-bottom: 2rem;
-    }
-    [data-testid="stDeployButton"] {
-        display: none;
-    }
-    div[data-testid="stMetric"] {
-        background-color: var(--st-secondary-background-color);
-        border: 1px solid var(--st-border-color);
-        padding: 14px 18px;
-        border-radius: 10px;
-    }
-</style>
-""", unsafe_allow_html=True)
-
+st.markdown(
+    """
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap');
+    </style>
+    <h1 style="margin-bottom: 0.15rem; display: flex; align-items: baseline; gap: 14px;">
+        <span style="
+            font-family: 'Playfair Display', serif;
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #7F1D1D, #B91C1C, #991B1B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        ">INTORY</span>
+        <span style="font-size: 1.15rem; font-weight: 500; letter-spacing: 0.5px; opacity: 0.85;">
+            — Smart Inventory Tool
+        </span>
+    </h1>
+    """,
+    unsafe_allow_html=True,
+)
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def cached_online_products(query: str, category: str = "") -> pd.DataFrame:
@@ -79,7 +83,7 @@ with st.sidebar:
     st.metric("Total Products", len(df))
 
 # ---------- Header ----------
-st.title(":material/inventory_2: Smart Inventory Tool")
+
 st.caption("Sai Krupa Xerox & Stationery — Sales, Margins & Reorder Intelligence")
 
 # ---------- Summary KPI Cards ----------
