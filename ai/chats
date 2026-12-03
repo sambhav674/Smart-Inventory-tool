@@ -5,3 +5,11 @@
 5.Prompted what is pycache
 Prompted i want to make the ui better
 Prompted change icons want to make it more proffesional
+Prompted explain this line clean_df.to_csv(destination, index=False)
+Prompted corpus = (
+    df["product_name"].fillna("")
+    + " "
+    + df["category"].fillna("")
+    + " "
+    + df["product_name"].apply(extract_brand)
+).tolist() explain in comprehensive way 
