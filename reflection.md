@@ -1,4 +1,4 @@
-I was a great help throughout this project. It helped me build key features like TF-IDF semantic search which matter because they show related product which makes the task of searching convineint.
+AI was a great help throughout this project. It helped me build key features like TF-IDF semantic search which matter because they show related product which makes the task of searching convineint.
 
 The shop owner also gets aware of which products sell the most. That way they know which items to stock first and can run the shop better and maximise the profits.
 
