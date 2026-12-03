@@ -474,9 +474,12 @@ with tab_data:
         "units_sold",
         "reorder_level",
     ]
+    editor_input = df[editable_cols].copy()
+    editor_input["selling_price"] = editor_input["selling_price"].astype(float)
+    editor_input["cost_price"] = editor_input["cost_price"].astype(float)
 
     edited_df = st.data_editor(
-        df[editable_cols],
+        editor_input,
         num_rows="dynamic",
         hide_index=True,
         use_container_width=True,
@@ -486,8 +489,8 @@ with tab_data:
             "product_name": st.column_config.TextColumn("Product Name", required=True),
             "category": st.column_config.TextColumn("Category", required=True),
             "current_stock": st.column_config.NumberColumn("Stock", min_value=0, step=1, format="%d"),
-            "selling_price": st.column_config.NumberColumn("Sell Price (₹)", min_value=0.0, step=0.5, format="₹%.2f"),
-            "cost_price": st.column_config.NumberColumn("Cost Price (₹)", min_value=0.0, step=0.5, format="₹%.2f"),
+            "selling_price": st.column_config.NumberColumn("Sell Price (₹)", min_value=0.0, step=0.01, format="₹%.2f"),
+            "cost_price": st.column_config.NumberColumn("Cost Price (₹)", min_value=0.0, step=0.01, format="₹%.2f"),
             "units_sold": st.column_config.NumberColumn("Units Sold", min_value=0, step=1, format="%d"),
             "reorder_level": st.column_config.NumberColumn("Reorder Level", min_value=0, step=1, format="%d"),
         },
