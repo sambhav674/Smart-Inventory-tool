@@ -48,7 +48,7 @@ def add_metrics(df):
     def stock_status(row):
         if pd.isna(row["current_stock"]) or pd.isna(row["reorder_level"]):
             return "-"
-        return "REORDER" if row["current_stock"] <= row["reorder_level"] else "OK"
+        return "REORDER" if row["current_stock"] <= row["reorder_level"]+5 else "OK"
 
     df["status"] = df.apply(stock_status, axis=1)
     return df

@@ -188,7 +188,7 @@ with tab_search:
         brand_df = analysis.brand_momentum(df)
         brand_row = brand_df[brand_df["brand"] == item_brand]
 
-        if not brand_row.empty and brand_row.iloc[0]["sales_share_pct"] >= 15.0:
+        if not brand_row.empty and brand_row.iloc[0]["sales_share_pct"] >= 12.0:
             share = brand_row.iloc[0]["sales_share_pct"]
             brand_units = int(brand_row.iloc[0]["total_units"])
             st.info(

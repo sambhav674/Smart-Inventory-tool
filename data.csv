@@ -1,5 +1,5 @@
 product_id,product_name,category,current_stock,selling_price,cost_price,units_sold,reorder_level
-P001,Classmate Books,Books,20.0,60.0,50.0,90,40.0
+P001,Classmate Books,Books,50.0,60.0,50.0,90,40.0
 P002,Hauser Pens,Writing,200.0,10.0,7.5,80,60.0
 P003,Red Bull,Cold Drinks,24.0,125.0,110.0,20,10.0
 P004,Diet Coke,Cold Drinks,36.0,50.0,33.5,30,12.0
