@@ -2,10 +2,9 @@
 No screen code here: it only loads the CSV and does the calculations.
 """
 
+import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-
-import pandas as pd
 
 NUMBER_COLUMNS = ["current_stock", "selling_price", "cost_price",
                   "units_sold", "reorder_level"]
@@ -30,7 +29,7 @@ def load_data(source):
 
 
 def count_entries(df):
-    """How many real numbers are filled in (the assessment needs at least 20)."""
+    """How many real numbers are filled in."""
     return int(df[NUMBER_COLUMNS].notna().sum().sum())
 
 
@@ -39,7 +38,12 @@ def add_metrics(df):
     df = df.copy()
     df["revenue"] = df["selling_price"] * df["units_sold"]
     df["profit"] = (df["selling_price"] - df["cost_price"]) * df["units_sold"]
-    df["margin_pct"] = (df["selling_price"] - df["cost_price"]) / df["selling_price"] * 100
+
+    safe_selling = df["selling_price"].replace(0, pd.NA)
+    df["margin_pct"] = pd.to_numeric(
+        (df["selling_price"] - df["cost_price"]) / safe_selling * 100,
+        errors="coerce",
+    ).clip(lower=0, upper=100)
 
     def stock_status(row):
         if pd.isna(row["current_stock"]) or pd.isna(row["reorder_level"]):
@@ -66,14 +70,17 @@ def reorder_list(df):
     """Items whose stock is at or below the owner's reorder level."""
     return df[df["status"] == "REORDER"]
 
-def search_products(df,query):
+
+def search_products(df, query):
     """Find products whose name or category contains the query string (case-insensitive)."""
     if not query or not query.strip():
         return pd.DataFrame()
     query = query.strip().lower()
-    mask=(df["product_name"].str.lower().str.contains(query,na=False) 
-          | df["category"].str.lower().str.contains(query,na=False)
-          | df["product_id"].str.lower().str.contains(query,na=False))
+    mask = (
+        df["product_name"].str.lower().str.contains(query, na=False)
+        | df["category"].str.lower().str.contains(query, na=False)
+        | df["product_id"].str.lower().str.contains(query, na=False)
+    )
     return df[mask]
 
 
@@ -145,7 +152,19 @@ def related_products(df, product_name, top_k=5):
     similar["same_brand"] = similar["product_name"].apply(extract_brand) == target_brand
     return similar.head(top_k)
 
+
 def save_data(df, destination):
     """Save the editable core columns back to a CSV file cleanly."""
     clean_df = df[REQUIRED_COLUMNS].copy()
+    clean_df = clean_df.dropna(subset=["product_id", "product_name"], how="all")
     clean_df.to_csv(destination, index=False)
+
+
+def brand_items_by_profit(df, brand_name):
+    """Return all catalog items for a brand, sorted from highest profit to lowest."""
+    if df.empty or not brand_name:
+        return pd.DataFrame()
+    temp = df.copy()
+    temp["brand"] = temp["product_name"].apply(extract_brand)
+    matched = temp[temp["brand"].str.lower() == brand_name.strip().lower()]
+    return matched.sort_values("profit", ascending=False)

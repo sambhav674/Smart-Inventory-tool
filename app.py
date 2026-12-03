@@ -6,6 +6,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+import ai_finder
 import analysis
 
 MIN_ENTRIES = 20
@@ -35,6 +36,12 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def cached_online_products(query: str, category: str = "") -> pd.DataFrame:
+    return ai_finder.fetch_online_products(query, category=category, max_results=6)
+
 
 # ---------- Sidebar: Data Upload & Status ----------
 with st.sidebar:
@@ -68,7 +75,7 @@ with st.sidebar:
     if entries < MIN_ENTRIES:
         st.warning(f"Only {entries}/{MIN_ENTRIES} entries filled.", icon=":material/warning:")
     else:
-        st.success(f"{entries} entries filled ", icon=":material/check_circle:")
+        st.success(f"{entries} entries filled", icon=":material/check_circle:")
     st.metric("Total Products", len(df))
 
 # ---------- Header ----------
@@ -95,8 +102,9 @@ c4.metric(
 st.write("")
 
 # ---------- Tabs ----------
-tab_search, tab_sell, tab_profit, tab_reorder, tab_data = st.tabs([
+tab_search, tab_procure, tab_sell, tab_profit, tab_reorder, tab_data = st.tabs([
     ":material/search: Search Product",
+    ":material/shopping_bag: Smart Buy & Brands",
     ":material/trending_up: Top Sellers",
     ":material/payments: Profit Analysis",
     ":material/warning: Reorder List",
@@ -206,6 +214,177 @@ with tab_search:
                         ),
                     },
                 )
+
+with tab_procure:
+    st.caption(
+        "Select a high-profit item or brand to inspect all its products in your store "
+        "(ranked most profitable to lowest) and fetch live online models via Gemini + Google Search."
+    )
+
+    profit_ranked = df.sort_values("profit", ascending=False).dropna(subset=["product_name"])
+
+    with st.container(border=True):
+        col_prod, col_brand = st.columns([2, 1.5])
+        with col_prod:
+            ranked_labels = [
+                f"{row['product_name']} (₹{row['profit']:,.0f} profit)"
+                for _, row in profit_ranked.iterrows()
+            ]
+            chosen_ranked = st.selectbox(
+                "1. Pick a product (ordered Most Profitable → Lowest)",
+                options=ranked_labels,
+                index=0,
+                key="procure_prod_select",
+            )
+            selected_row = profit_ranked.iloc[ranked_labels.index(chosen_ranked)]
+            detected_brand = analysis.extract_brand(selected_row["product_name"])
+
+        with col_brand:
+            all_brands = sorted(df["product_name"].dropna().apply(analysis.extract_brand).unique().tolist())
+            brand_idx = all_brands.index(detected_brand) if detected_brand in all_brands else 0
+            active_brand = st.selectbox(
+                "2. Or filter directly by Brand",
+                options=all_brands,
+                index=brand_idx,
+                key="procure_brand_select",
+            )
+
+    # --- Section A: All Store Products for This Brand (Most Profitable -> Lowest) ---
+    brand_catalog = analysis.brand_items_by_profit(df, active_brand)
+    with st.container(border=True):
+        st.markdown(f"**:material/storefront: All `{active_brand}` Products in Your Shop (Most Profitable First)**")
+        if brand_catalog.empty:
+            st.info(f"No items found under brand `{active_brand}`.", icon=":material/info:")
+        else:
+            st.dataframe(
+                brand_catalog[
+                    ["product_id", "product_name", "category", "profit", "margin_pct", "units_sold", "current_stock", "status"]
+                ],
+                hide_index=True,
+                use_container_width=True,
+                column_config={
+                    "product_id": "ID",
+                    "product_name": "Product",
+                    "category": "Category",
+                    "profit": st.column_config.NumberColumn("Total Profit", format="₹%,.0f"),
+                    "margin_pct": st.column_config.ProgressColumn("Margin %", format="%.1f%%", min_value=0, max_value=100),
+                    "units_sold": st.column_config.NumberColumn("Units Sold", format="%d"),
+                    "current_stock": st.column_config.NumberColumn("In Stock", format="%d"),
+                    "status": "Stock Status",
+                },
+            )
+
+    # --- Section B: AI Similar Alternatives in Your Catalog ---
+    ai_similar = analysis.related_products(df, selected_row["product_name"], top_k=5)
+    if not ai_similar.empty:
+        with st.container(border=True):
+            st.markdown(f"**:material/auto_awesome: AI-Matched Similar Products in Store (`{selected_row['product_name']}`)**")
+            st.dataframe(
+                ai_similar[["product_name", "category", "profit", "units_sold", "current_stock", "match_score"]],
+                hide_index=True,
+                use_container_width=True,
+                column_config={
+                    "product_name": "Product",
+                    "category": "Category",
+                    "profit": st.column_config.NumberColumn("Total Profit", format="₹%,.0f"),
+                    "units_sold": st.column_config.NumberColumn("Units Sold", format="%d"),
+                    "current_stock": st.column_config.NumberColumn("In Stock", format="%d"),
+                    "match_score": st.column_config.ProgressColumn("AI Similarity", format="%.0f%%", min_value=0, max_value=100),
+                },
+            )
+
+    # --- Section C: Live Fetched Online Products via Gemini API ---
+    with st.container(border=True):
+        st.markdown(f"**:material/travel_explore: Fetch `{active_brand}` or Other Brand Models Online (Gemini AI)**")
+        col_q, col_cat, col_btn = st.columns([2.5, 1.5, 1])
+        with col_q:
+            online_brand_input = st.text_input(
+                "Brand or product to fetch online",
+                value=active_brand,
+                key=f"fetch_brand_{active_brand}",
+                placeholder="e.g., Hauser, Pentonic, Cello, A4 Copier...",
+            )
+        with col_cat:
+            online_cat_input = st.text_input(
+                "Category filter",
+                value=str(selected_row["category"]),
+                key=f"fetch_cat_{active_brand}",
+            )
+        with col_btn:
+            st.write("")
+            st.write("")
+            fetch_clicked = st.button(
+                "Fetch Online",
+                type="primary",
+                icon=":material/cloud_download:",
+                use_container_width=True,
+                key="fetch_online_btn",
+            )
+
+        if fetch_clicked:
+            cached_online_products.clear()
+
+        try:
+            with st.spinner(f"Asking Gemini + Google Search for top `{online_brand_input}` products..."):
+                online_df = cached_online_products(online_brand_input, online_cat_input)
+        except RuntimeError as err:
+            st.warning(str(err), icon=":material/key:")
+            online_df = pd.DataFrame()
+        except Exception as err:
+            st.error(f"Gemini API error: {err}", icon=":material/error:")
+            online_df = pd.DataFrame()
+
+        if not online_df.empty:
+            existing_lower = df["product_name"].str.lower().tolist()
+            online_df["in_shop"] = online_df["product_name"].apply(
+                lambda name: any(w in existing for existing in existing_lower for w in name.lower().split()[:2])
+            )
+
+            st.dataframe(
+                online_df[["product_name", "est_price", "source", "why_stock", "in_shop"]],
+                hide_index=True,
+                use_container_width=True,
+                column_config={
+                    "product_name": "Fetched Online Product",
+                    "est_price": st.column_config.NumberColumn("Est. Price (₹)", format="₹%.2f"),
+                    "source": "Marketplace",
+                    "why_stock": "Why Stock This",
+                    "in_shop": st.column_config.CheckboxColumn("Already in Shop?"),
+                },
+            )
+
+            # 1-Click Add a Fetched Online Product into data.csv
+            if uploaded is None:
+                add_col1, add_col2 = st.columns([3, 1])
+                with add_col1:
+                    to_add_name = st.selectbox(
+                        "Want to stock one of these? Select to add to your catalog:",
+                        options=online_df["product_name"].tolist(),
+                        key="online_add_select",
+                    )
+                with add_col2:
+                    st.write("")
+                    st.write("")
+                    if st.button("Add to data.csv", icon=":material/add_shopping_cart:", use_container_width=True):
+                        chosen_online = online_df[online_df["product_name"] == to_add_name].iloc[0]
+                        next_num = len(df) + 1
+                        new_row = pd.DataFrame([{
+                            "product_id": f"P{next_num:03d}",
+                            "product_name": chosen_online["product_name"],
+                            "category": online_cat_input or "General",
+                            "current_stock": 0,
+                            "selling_price": chosen_online["est_price"] or 0.0,
+                            "cost_price": 0.0,
+                            "units_sold": 0,
+                            "reorder_level": 10,
+                        }])
+                        combined = pd.concat([df[analysis.REQUIRED_COLUMNS], new_row], ignore_index=True)
+                        try:
+                            analysis.save_data(combined, DEFAULT_FILE)
+                            st.toast(f"Added '{to_add_name}' to data.csv!", icon=":material/check_circle:")
+                            st.rerun()
+                        except PermissionError:
+                            st.error("Close `data.csv` in Excel before adding new products.", icon=":material/lock:")
 
 with tab_sell:
     n = st.slider("How many items to show", 5, 30, 10, key="n_sell")
@@ -318,9 +497,16 @@ with tab_data:
     with btn_col1:
         if uploaded is None:
             if st.button("Save Changes to data.csv", type="primary", icon=":material/save:", use_container_width=True):
-                analysis.save_data(edited_df, DEFAULT_FILE)
-                st.toast("Saved updates to data.csv!", icon=":material/check_circle:")
-                st.rerun()
+                try:
+                    analysis.save_data(edited_df, DEFAULT_FILE)
+                    st.toast("Saved updates to data.csv!", icon=":material/check_circle:")
+                    st.rerun()
+                except PermissionError:
+                    st.error(
+                        "Cannot save because `data.csv` is open in another program (like Excel). "
+                        "Close `data.csv` and try again.",
+                        icon=":material/lock:",
+                    )
         else:
             st.caption("Uploaded file mode: download your updated CSV on the right.")
 
