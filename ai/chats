@@ -1,15 +1,49 @@
-1.Prompted i want to add one more feature like if hauser pens are being sold more than brand is far selling so it may list all other product also semantic search through ai or       something what do you say can we add this
-2.Prompted can i dynamical change the data
-3.Prompted i want to create a tab where lets say he has hauser pens going most profitable to under the table it will display all the product so that he can purchase that using ai ior any other brand
-4.prompted i am having issued check this out gemini API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}
-5.Prompted what is pycache
-Prompted i want to make the ui better
-Prompted change icons want to make it more proffesional
-Prompted explain this line clean_df.to_csv(destination, index=False)
-Prompted corpus = (
-    df["product_name"].fillna("")
-    + " "
-    + df["category"].fillna("")
-    + " "
-    + df["product_name"].apply(extract_brand)
-).tolist() explain in comprehensive way 
+Research & Competitor Differentiation:
+
+"What are the existing inventory tools, and how can I differentiate my tool from them?"
+
+"What is the difference between Vyapar and Zoho?"
+
+Feature Architecture & Brand Momentum Search:
+
+"I want to add one more feature: if Hauser pens are being sold more, that brand is fast-selling, so it may list all other products using semantic search through AI or something—what do you say, can we add this?"
+
+"I want to create a tab where, let's say he has Hauser pens going most profitable, under the table it will display all the products so that he can purchase that using AI or any other brand."
+
+"Can I dynamically change the data?"
+
+UI, Branding & Typography Customization:
+
+"I want to make the UI better."
+
+"Change icons; I want to make it more professional."
+
+"For three minutes I have to explain in the video what I have built—give me the timestamps along with a script of what I have to speak."
+
+"st.title(":material/inventory_2: INTORY a Smart Inventory Tool")—I want to highlight INTORY as that is the brand name, with a different royal brick-red font."
+
+Debugging & Python Internals:
+
+"I am having an issue, check this out: gemini API error: 404 NOT_FOUND. This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite..."
+
+"What is __pycache__?"
+
+"Explain this line: clean_df.to_csv(destination, index=False)"
+
+"Explain in a comprehensive way: corpus = (df["product_name"].fillna("") + " " + df["category"].fillna("") + " " + df["product_name"].apply(extract_brand)).tolist()"
+
+Repo Submission & Live Call Preparation:
+
+"How can I link my working video in README (Google Drive), and shall I remove the local working video folder?"
+
+"Check if everything is there in the repo (sambhav674/Smart-Inventory-tool) and is correct as per the instructions."
+
+"Can you ask me technical questions that can be asked to check during the call, plus a 30-question MCQ self-test on Python and technical fundamentals?"
+
+Future Scope & Bookkeeping Automation Concepts:
+
+"How can we automate the bookkeeping process?"
+
+"How can we capture and digitize receipts and invoices using OCR and AI?"
+
+"What is an SKU code?"
